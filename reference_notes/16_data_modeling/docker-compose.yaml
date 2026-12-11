@@ -1,0 +1,26 @@
+services:
+  # Database for the whole module: OLTP tables in the default schema, warehouse in schema "dwh"
+  postgresql:
+    image: postgres:16
+    container_name: dm_postgresql
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=train
+      - POSTGRES_PASSWORD=Ankara06
+      - POSTGRES_DB=salesdb
+    volumes:
+      - dm_postgres_data:/var/lib/postgresql/data
+
+  # drawDB diagram editor, served at http://localhost:3000
+  # Diagrams are stored in your browser, not in the container.
+  drawdb:
+    image: ghcr.io/drawdb-io/drawdb:v1.9.0
+    container_name: dm_drawdb
+    restart: always
+    ports:
+      - "3000:80"
+
+volumes:
+  dm_postgres_data:
